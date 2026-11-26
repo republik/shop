@@ -60,6 +60,11 @@ export async function OfferCardPrimary({
     ? `/angebot/${offerId}?promo_code=${promoCode}`
     : `/angebot/${offerId}`;
 
+  // Only show the regular price struck through when the visitor brought a
+  // promo code. Discounts applied automatically by the API (e.g. the
+  // transition discount in December 2026) only show the discounted price.
+  const showRegularPrice = !!promoCode;
+
   return (
     <OfferCard
       id={offerId}
@@ -90,10 +95,12 @@ export async function OfferCardPrimary({
         {offer.price.amount > 0 &&
           (offer.discount ? (
             <>
-              <p className={titleStyle}>
-                {currencyPrefix}
-                <del>{offer.price.amount / 100}</del>
-              </p>
+              {showRegularPrice && (
+                <p className={titleStyle}>
+                  {currencyPrefix}
+                  <del>{offer.price.amount / 100}</del>
+                </p>
+              )}
               <p data-testid="offer-price" className={titleStyle}>
                 {currencyPrefix}
                 {formatCurrencyShort(
