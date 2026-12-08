@@ -1,6 +1,7 @@
 "use server";
 
 import { RequestAccessDocument } from "#graphql/republik-api/__generated__/gql/graphql";
+import { readAnalyticsParamsFromCookie } from "@/lib/analytics";
 import { getClient } from "@/lib/graphql/client-server";
 
 type RequestAccessState =
@@ -13,9 +14,14 @@ export async function requestAccess(
   motivation: string,
 ): Promise<RequestAccessState> {
   const gql = await getClient();
+  const analyticsParams = await readAnalyticsParamsFromCookie();
   const { data, error } = await gql.mutation(RequestAccessDocument, {
     campaignId,
-    payload: { source: "first-time-voters-landingpage", motivation },
+    payload: {
+      ...analyticsParams,
+      source: "first-time-voters-landingpage",
+      motivation,
+    },
   });
 
   if (error || !data?.requestAccess) {
