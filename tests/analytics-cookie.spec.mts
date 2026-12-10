@@ -8,7 +8,7 @@ test(`UTM and Republik query params are stored in analytics cookie`, async ({
   const cookies = await page.context().cookies();
 
   const analyticsCookie = cookies.find(
-    (c) => (c.name = "republik-analytics-params")
+    (c) => (c.name === "republik-analytics-params")
   );
 
   expect(JSON.parse(decodeURIComponent(analyticsCookie?.value ?? ""))).toEqual({
@@ -26,7 +26,7 @@ test(`Subsequent analytics params overwrite the complete cookie`, async ({
   const cookies = await page.context().cookies();
 
   const analyticsCookie = cookies.find(
-    (c) => (c.name = "republik-analytics-params")
+    (c) => (c.name === "republik-analytics-params")
   );
 
   expect(JSON.parse(decodeURIComponent(analyticsCookie?.value ?? ""))).toEqual({
