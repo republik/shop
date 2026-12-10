@@ -121,10 +121,7 @@ export function PersonalInfoFormFirstTimeVoters({
   useEffect(() => {
     if (state.type === "success") {
       startRequestAccess(async () => {
-        const result = await requestAccess(
-          campaignId,
-          motivation,
-        );
+        const result = await requestAccess(campaignId, motivation);
         if (result.type === "success") {
           onComplete();
         } else if (result.type === "error") {
@@ -226,7 +223,7 @@ export function PersonalInfoFormFirstTimeVoters({
         defaultValue={state.data.birthyear ?? undefined}
         required
         min={new Date().getFullYear() - 20}
-        max={new Date().getFullYear() - 18}
+        max={new Date().getFullYear() - 17}
       />
 
       <h2 className={css({ fontSize: "md", fontWeight: "medium", mt: "4" })}>
