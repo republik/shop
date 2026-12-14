@@ -9,6 +9,7 @@ declare global {
 
       // API
       API_URL: string;
+      API_GATEWAY_CLIENT?: string;
       API_GATEWAY_TOKEN?: string;
 
       // STRIPE
@@ -19,8 +20,13 @@ declare global {
       SENTRY_ORG?: string;
       SENTRY_PROJECT?: string;
       NEXT_PUBLIC_SENTRY_DSN?: string;
+      NEXT_PUBLIC_SENTRY_DISABLED?: string;
+      SENTRY_AUTH_TOKEN?: string;
 
       FEATURE_FLAGS?: string;
+
+      // ACCESS CAMPAIGNS
+      ACCESS_CAMPAIGN_FIRST_TIME_VOTERS?: string;
     }
   }
 }
